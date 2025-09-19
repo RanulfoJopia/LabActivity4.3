@@ -2,9 +2,9 @@
 session_start();
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $name = htmlspecialchars($_POST['name']);
-    $email = htmlspecialchars($_POST['email']);
+    $message = htmlspecialchars($_POST['message']);
     $_SESSION['name'] = $name;
-    $_SESSION['email'] = $email;
+    $_SESSION['message'] = $message;
 } else {
     header("Location: index.php");
     exit();
@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welcome</title>
+  <title>Welcome to our Hotel</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     body {
@@ -50,8 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <body>
   <div class="card">
     <h2 class="text-primary">Welcome, <?php echo $name; ?>! 🎉</h2>
-    <p>Your email is <strong><?php echo $email; ?></strong></p>
-    <a href="profile.php?user=<?php echo urlencode($name); ?>" class="btn btn-custom mt-3 px-4">Go to Your Profile</a>
+    <p>Your name is <strong><?php echo $name; ?></strong></p>
+    <a href="profile.php?user=<?php echo urlencode($message); ?>" class="btn btn-custom mt-3 px-4">Go to Your Profile</a>
   </div>
 </body>
 </html>

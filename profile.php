@@ -42,13 +42,14 @@ session_start();
   <div class="card">
     <h2 class="text-primary mb-3">Profile Page</h2>
     <?php
-    if (isset($_GET['user']) && isset($_SESSION['name'])) {
-        $userFromGet = htmlspecialchars($_GET['user']);
-        $userFromSession = htmlspecialchars($_SESSION['name']);
-        $emailFromSession = htmlspecialchars($_SESSION['email']);
-        echo "<p><strong>GET user:</strong> $userFromGet</p>";
-        echo "<p><strong>Session user:</strong> $userFromSession</p>";
-        echo "<p><strong>Session email:</strong> $emailFromSession</p>";
+    if (isset($_GET['user']) && isset($_SESSION['message'])) {
+        $nameFromGet = htmlspecialchars($_GET['user']);
+        $nameFromSession = htmlspecialchars($_SESSION['name']);
+        $messageFromSession = htmlspecialchars($_SESSION['message']);
+        echo "<p><strong>GET name:</strong> $nameFromGet</p>";
+        echo "<p><strong>Session message:</strong> $messageFromSession</p>";
+        echo "<p><strong>Session password:</strong> $messageFromSession</p>";
+        echo "<div class='alert alert-warning'>Submitted. <a href='index.php' class='btn btn-custom mt-2'>Go back</a></div>";
     } else {
         echo "<div class='alert alert-warning'>No user data found. <a href='index.php' class='btn btn-custom mt-2'>Go back</a></div>";
     }
